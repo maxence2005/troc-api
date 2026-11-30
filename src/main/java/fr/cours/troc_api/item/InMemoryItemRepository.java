@@ -1,9 +1,11 @@
 package fr.cours.troc_api.item;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.stereotype.Repository;
 
@@ -19,6 +21,22 @@ public class InMemoryItemRepository implements ItemRepository {
     }
 
     @Override
+    public List<Item> findByOwnerId(Long ownerId) {
+        List<Item> result = new ArrayList<>();
+        for (Item item : items.values()) {
+            if (Objects.equals(item.getOwnerId(), ownerId)) {
+                result.add(item);
+            }
+        }
+        return result;
+    }
+
+    @Override
+    public Optional<Item> findById(Long id) {
+        return Optional.ofNullable(items.get(id));
+    }
+
+    @Override
     public Item save(Item item) {
         if (items.get(item.getId()) != null) {
             throw new IllegalArgumentException("Item with id " + item.getId() + " already exists.");
@@ -30,8 +48,8 @@ public class InMemoryItemRepository implements ItemRepository {
         return item;
     }
 
-    public Item findById(Long id) {
-        return items.get(id);
+    @Override
+    public void deleteById(Long id) {
+        items.remove(id);
     }
-    
 }

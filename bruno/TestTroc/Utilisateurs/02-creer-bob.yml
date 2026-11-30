@@ -1,0 +1,22 @@
+info:
+  name: 02 - Créer Bob (201)
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{HOST}}/users"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Bob"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

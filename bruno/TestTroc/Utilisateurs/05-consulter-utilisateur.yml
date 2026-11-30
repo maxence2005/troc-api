@@ -1,0 +1,16 @@
+info:
+  name: 05 - Consulter utilisateur 1 (200)
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{HOST}}/users/1"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

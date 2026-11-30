@@ -1,0 +1,24 @@
+info:
+  name: 02 - Créer objet Bob (201)
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{HOST}}/items"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Livre",
+        "quantity": 1,
+        "ownerId": 2
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
