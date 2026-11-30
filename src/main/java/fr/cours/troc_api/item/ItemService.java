@@ -11,10 +11,12 @@ public class ItemService {
 
     private final ItemRepository items;
     private final UserRepository users;
+    private final ItemProperties props;
 
-    public ItemService(ItemRepository items, UserRepository users) {
+    public ItemService(ItemRepository items, UserRepository users, ItemProperties props) {
         this.items = items;
         this.users = users;
+        this.props = props;
     }
 
     public List<Item> findAll(Long ownerId) {
@@ -32,6 +34,10 @@ public class ItemService {
 
     public Item create(ItemRequest request) {
         validate(request);
+        if (items.countByOwnerId(request.ownerId()) >= props.maxPerUser()) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "L'utilisateur " + request.ownerId() + " a déjà atteint le nombre maximum d'objets autorisés");
+        }
         Item item = new Item();
         item.setName(request.name());
         item.setQuantity(request.quantity());
