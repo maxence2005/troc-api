@@ -1,9 +1,8 @@
 package fr.cours.troc_api.user;
 
+import fr.cours.troc_api.common.NotFoundException;
 import java.util.List;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class UserService {
@@ -20,8 +19,7 @@ public class UserService {
 
     public User findById(Long id) {
         return users.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Utilisateur " + id + " introuvable"));
+                .orElseThrow(() -> new NotFoundException("Utilisateur " + id + " introuvable"));
     }
 
     public User create(UserRequest request) {

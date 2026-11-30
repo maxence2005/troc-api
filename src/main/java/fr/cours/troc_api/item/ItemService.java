@@ -1,10 +1,10 @@
 package fr.cours.troc_api.item;
 
+import fr.cours.troc_api.common.BadRequestException;
+import fr.cours.troc_api.common.NotFoundException;
 import fr.cours.troc_api.user.UserRepository;
 import java.util.List;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class ItemService {
@@ -26,8 +26,7 @@ public class ItemService {
 
     public Item findById(Long id) {
         return items.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Objet " + id + " introuvable"));
+                .orElseThrow(() -> new NotFoundException("Objet " + id + " introuvable"));
     }
 
     public Item create(ItemRequest request) {
@@ -55,12 +54,10 @@ public class ItemService {
 
     private void validate(ItemRequest request) {
         if (request.quantity() <= 0) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST, "La quantité doit être strictement positive");
+            throw new BadRequestException("La quantité doit être strictement positive");
         }
         if (request.ownerId() == null || users.findById(request.ownerId()).isEmpty()) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "Propriétaire " + request.ownerId() + " introuvable");
+            throw new NotFoundException("Propriétaire " + request.ownerId() + " introuvable");
         }
     }
 }
