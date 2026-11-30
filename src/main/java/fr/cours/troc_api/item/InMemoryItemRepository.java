@@ -22,9 +22,13 @@ public class InMemoryItemRepository implements ItemRepository {
 
     @Override
     public List<Item> findByOwnerId(Long ownerId) {
-        return items.values().stream()
-                .filter(item -> Objects.equals(item.getOwnerId(), ownerId))
-                .toList();
+        List<Item> result = new ArrayList<>();
+        for (Item item : items.values()) {
+            if (Objects.equals(item.getOwnerId(), ownerId)) {
+                result.add(item);
+            }
+        }
+        return result;
     }
 
     @Override
@@ -34,6 +38,9 @@ public class InMemoryItemRepository implements ItemRepository {
 
     @Override
     public Item save(Item item) {
+        if (items.get(item.getId()) != null) {
+            throw new IllegalArgumentException("Item with id " + item.getId() + " already exists.");
+        }
         if (item.getId() == null) {
             item.setId(nextId.getAndIncrement());
         }

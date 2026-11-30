@@ -16,6 +16,9 @@ public class InMemoryUserRepository implements UserRepository {
 
     @Override
     public User save(User user) {
+        if (users.get(user.getId()) != null) {
+            throw new IllegalArgumentException("User with id " + user.getId() + " already exists.");
+        }
         if (user.getId() == null) {
             user.setId(nextId.getAndIncrement());
         }

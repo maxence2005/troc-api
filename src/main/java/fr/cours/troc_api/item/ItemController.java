@@ -29,7 +29,10 @@ public class ItemController {
     @PostMapping
     public ResponseEntity<Item> createItem(@RequestBody ItemRequest request) {
         Item saved = itemService.create(request);
-        return ResponseEntity.created(URI.create("/items/" + saved.getId())).body(saved);
+        // ResponseEntity est nécessaire (plutôt que @ResponseStatus) pour renvoyer 201 Created
+        // avec l'en-tête dynamique Location contenant l'id généré après l'enregistrement.
+        URI location = URI.create("/items/" + saved.getId());
+        return ResponseEntity.created(location).body(saved);
     }
 
     @PutMapping("/{id}")

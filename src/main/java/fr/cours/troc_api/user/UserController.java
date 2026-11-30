@@ -29,7 +29,10 @@ public class UserController {
     @PostMapping
     public ResponseEntity<User> createUser(@RequestBody UserRequest request) {
         User saved = userService.create(request);
-        return ResponseEntity.created(URI.create("/users/" + saved.getId())).body(saved);
+        // ResponseEntity est nécessaire (plutôt que @ResponseStatus) pour renvoyer 201 Created
+        // avec l'en-tête dynamique Location contenant l'id généré après l'enregistrement.
+        URI location = URI.create("/users/" + saved.getId());
+        return ResponseEntity.created(location).body(saved);
     }
 
     @PutMapping("/{id}")
