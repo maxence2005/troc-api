@@ -1,0 +1,24 @@
+info:
+  name: 10 - Modifier objet quantité invalide (400)
+  type: http
+  seq: 10
+
+http:
+  method: PUT
+  url: "{{HOST}}/items/1"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Vélo électrique",
+        "quantity": 0,
+        "ownerId": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

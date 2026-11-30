@@ -1,0 +1,20 @@
+info:
+  name: 06 - Lister objets d'Alice (200)
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{HOST}}/items?ownerId=1"
+  params:
+    - name: ownerId
+      value: "1"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

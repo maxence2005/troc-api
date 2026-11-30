@@ -1,0 +1,22 @@
+info:
+  name: 07 - Modifier utilisateur 1 (200)
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: "{{HOST}}/users/1"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Alice Modifiée"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
