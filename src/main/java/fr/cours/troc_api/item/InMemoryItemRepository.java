@@ -22,13 +22,9 @@ public class InMemoryItemRepository implements ItemRepository {
 
     @Override
     public List<Item> findByOwnerId(Long ownerId) {
-        List<Item> result = new ArrayList<>();
-        for (Item item : items.values()) {
-            if (Objects.equals(item.getOwnerId(), ownerId)) {
-                result.add(item);
-            }
-        }
-        return result;
+        return items.values().stream()
+                .filter(item -> Objects.equals(item.getOwnerId(), ownerId))
+                .toList();
     }
 
     @Override
