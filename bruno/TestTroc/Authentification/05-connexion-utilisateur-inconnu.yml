@@ -1,0 +1,22 @@
+info:
+  name: 05 - Connexion utilisateur inconnu (401)
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{HOST}}/auth/token"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "inconnu",
+        "password": "password123"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

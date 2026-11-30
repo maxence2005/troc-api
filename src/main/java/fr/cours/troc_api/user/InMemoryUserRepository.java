@@ -16,9 +16,6 @@ public class InMemoryUserRepository implements UserRepository {
 
     @Override
     public User save(User user) {
-        if (users.get(user.getId()) != null) {
-            throw new IllegalArgumentException("User with id " + user.getId() + " already exists.");
-        }
         if (user.getId() == null) {
             user.setId(nextId.getAndIncrement());
         }
@@ -39,5 +36,18 @@ public class InMemoryUserRepository implements UserRepository {
     @Override
     public void deleteById(Long id) {
         users.remove(id);
+    }
+
+    @Override
+    public Optional<User> findByUsername(String username) {
+        if (username == null) {
+            return Optional.empty();
+        }
+        for (User user : users.values()) {
+            if (username.equals(user.getUsername())) {
+                return Optional.of(user);
+            }
+        }
+        return Optional.empty();
     }
 }

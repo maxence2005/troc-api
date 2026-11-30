@@ -4,3 +4,8 @@ spring:
   web:
     error:
       include-message: always
+
+troc:
+  jwt:
+    secret: ${TROC_JWT_SECRET}
+    ttl: 1h

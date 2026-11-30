@@ -1,0 +1,16 @@
+info:
+  name: 09b - Supprimer compte d'un autre (403)
+  type: http
+  seq: 12
+
+http:
+  method: DELETE
+  url: "{{HOST}}/users/2"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

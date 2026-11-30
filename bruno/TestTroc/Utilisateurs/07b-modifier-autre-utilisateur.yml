@@ -1,0 +1,22 @@
+info:
+  name: 07b - Modifier compte d'un autre (403)
+  type: http
+  seq: 9
+
+http:
+  method: PUT
+  url: "{{HOST}}/users/2"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Bob Piraté"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

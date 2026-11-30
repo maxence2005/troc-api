@@ -15,6 +15,9 @@ config:
       bypassProxy: ""
 
 request:
+  auth:
+    type: bearer
+    token: "{{token}}"
   variables:
     - name: HOST
       value: http://localhost:8080

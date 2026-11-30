@@ -1,7 +1,7 @@
 info:
-  name: 09 - Supprimer utilisateur 3 (204)
+  name: 09 - Supprimer mon compte Pirate 3 (204)
   type: http
-  seq: 9
+  seq: 11
 
 http:
   method: DELETE

@@ -1,0 +1,23 @@
+info:
+  name: 03b - Créer Bob doublon (409)
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{HOST}}/users"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Bob Bis",
+        "username": "bob",
+        "password": "password123"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -2,8 +2,6 @@ package fr.cours.troc_api.user;
 
 import lombok.*;
 
-import java.util.List;
-
 @Getter
 @Setter
 @NoArgsConstructor
@@ -12,4 +10,6 @@ import java.util.List;
 public class User {
     private Long id;
     private String name;
+    private String username;
+    private String passwordHash;
 }

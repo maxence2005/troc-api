@@ -10,9 +10,10 @@ http:
     type: json
     data: |-
       {
-        "name": "Alice"
+        "name": "Alice",
+        "username": "alice",
+        "password": "password123"
       }
-  auth: inherit
 
 settings:
   encodeUrl: true

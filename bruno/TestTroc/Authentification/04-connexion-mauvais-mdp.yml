@@ -1,0 +1,22 @@
+info:
+  name: 04 - Connexion mauvais mot de passe (401)
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{HOST}}/auth/token"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "alice",
+        "password": "mauvais-password"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

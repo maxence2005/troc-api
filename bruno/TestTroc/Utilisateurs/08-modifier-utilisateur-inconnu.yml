@@ -1,7 +1,7 @@
 info:
-  name: 08 - Modifier utilisateur 42 (404)
+  name: 08 - Modifier utilisateur 42 (403)
   type: http
-  seq: 8
+  seq: 10
 
 http:
   method: PUT

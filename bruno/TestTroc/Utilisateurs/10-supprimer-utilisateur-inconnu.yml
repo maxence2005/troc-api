@@ -1,7 +1,7 @@
 info:
-  name: 10 - Supprimer utilisateur 42 (404)
+  name: 10 - Supprimer utilisateur 42 (403)
   type: http
-  seq: 10
+  seq: 13
 
 http:
   method: DELETE

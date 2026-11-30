@@ -7,8 +7,7 @@ http:
   url: "{{HOST}}/users"
   body:
     type: json
-    data: '{"name": "Alice"}'
-  auth: inherit
+    data: '{"name": "Alice", "username": "alice", "password": "password123"}'
 
 settings:
   encodeUrl: true
